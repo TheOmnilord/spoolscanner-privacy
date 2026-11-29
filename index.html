@@ -49,11 +49,12 @@
 </head>
 <body>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: October 11, 2026</p>
+    <p class="updated">Last updated: November 29, 2026</p>
 
     <p class="summary">
         <strong>In short:</strong> Your scan history, notes, prices, and any data tied to physical spools stay on your device. The App also collects anonymous, aggregated usage counters (e.g. how many scans, how often features are used) and uploads them to the developer's server about once a day so the developer can see which features are popular. They include how many spools you have per catalog brand and material family, which multi-material unit types you have set up, and the material codes of Creality spools the App can't identify yet. <strong>No personal information, no individual spools, notes or prices, and no other NFC tag data are ever uploaded.</strong> You can turn the upload off in Settings; local statistics still work for your own &ldquo;Your stats&rdquo; page.
     </p>
+    <p>If you turn on the optional <strong>Labs</strong> function for Bambu Lab printers, the App talks to your printers over your own local network. What it reads from them, and what it saves about them, stays on your phone (see <a href="#labs">&ldquo;Bambu Lab Printers on Your Network&rdquo;</a>).</p>
 
     <h2>Overview</h2>
     <p>Spool Scanner (&ldquo;the App&rdquo;) is a filament spool NFC tag reader and inventory tool for 3D printing. This privacy policy explains how the App handles your data.</p>
@@ -64,6 +65,7 @@
         <li><strong>Scan history:</strong> brand, material type, color, weight, diameter, temperatures, optional notes, optional price, archive state, and an app-generated per-spool identifier for each scanned or written filament spool.</li>
         <li><strong>App settings:</strong> theme preference, clipboard / export field selections, scan-behavior preferences, brand picker selections, and other preferences you configure.</li>
         <li><strong>Backup file:</strong> an automatic backup copy of your scan history, stored in the App's private data directory.</li>
+        <li><strong>Labs printers (only if you use Labs):</strong> each printer's name, local network address and serial number, its switches, a fingerprint of its security certificate, which of your storage units it feeds, which spool you said a slot holds, the changes you undid, and the slots the App last saw. The <strong>access code</strong> you type for a printer is kept in Android's secure storage.</li>
     </ul>
     <p>This data never leaves your device unless you explicitly choose to export it (JSON or CSV) or share an exported file using Android's share functionality.</p>
 
@@ -80,6 +82,7 @@
         <li><strong>What your spool list is made of, as counts.</strong> At each upload the App counts the spools you have on hand (archived and sample spools left out): how many per catalog brand (only brand names from the App's catalog; other brand names are never sent this way) and how many per material family from a fixed list (PLA, PETG, ABS, TPU and so on, with everything else counted as &ldquo;other&rdquo;). Never individual spools, colors, weights, prices, notes or where a spool is stored.</li>
         <li><strong>Which multi-material units you have set up, as counts.</strong> How many of each unit type from the App's own list (for example &ldquo;Bambu Lab AMS&rdquo;: 2), never the names or slots you gave them. If you tap &ldquo;My unit isn't listed&rdquo; in Locations, only that tap is counted; nothing you type is sent.</li>
         <li><strong>Codes of Creality spools the App can't identify yet.</strong> When a Creality spool's tag carries a material code the App doesn't know, that factory code (the six-digit number Creality uses for that material, for example &ldquo;102001&rdquo;) is counted per spool, so the developer can add the material. Nothing else from the tag is sent.</li>
+        <li><strong>How Labs is used, as counts.</strong> For example how often Labs was switched on or off, how many printers were added (found on the network, typed in, or brought back from a backup), the model family of a printer added (X1, P1, A1, H3C or other), how connections ended (connected, wrong access code, changed certificate, not reachable), units linked, spools picked, spools the App moved or whose weight it lowered, and Undo taps. Never a printer's name, address, serial number or access code, and nothing the printer reports.</li>
         <li><strong>Last upload timestamp.</strong></li>
     </ul>
 
@@ -87,6 +90,7 @@
     <ul>
         <li>Your spool list itself (individual spools, colors, weights, prices, notes, storage locations) &mdash; only the counts described above</li>
         <li>NFC tag data (UIDs, payloads, MIFARE bytes) &mdash; apart from the unknown Creality material code described above</li>
+        <li>Anything about your printers (names, addresses, serial numbers, access codes, what they report) &mdash; only the Labs counts described above</li>
         <li>Photos taken with the label-scan camera (these are processed entirely on-device by Google ML Kit and never uploaded by this App)</li>
         <li>Location data</li>
         <li>Personal information (name, email, phone, address)</li>
@@ -129,11 +133,24 @@
         <li>Does not transmit NFC tag data, UIDs, or payload contents to any server &mdash; all NFC interaction is purely between your phone and the tag in front of it. The one exception is the material code of a Creality spool the App can't identify yet, counted as described under &ldquo;Anonymous Usage Data&rdquo;.</li>
     </ul>
 
+    <h2 id="labs">Bambu Lab Printers on Your Network (Labs)</h2>
+    <p>Labs is an optional, experimental function (Settings &rarr; Labs). It is <strong>off</strong> until you turn it on. With it on, the App reads which spools are loaded in your Bambu Lab printers and can update the location and remaining weight of those spools in your own list.</p>
+    <ul>
+        <li><strong>Only your local network.</strong> The App talks to your printers directly over the network your phone is on (Wi-Fi, or a VPN to your home network). It connects only to addresses on a private network. It does not use a Bambu Lab account, Bambu Lab's cloud, or any server of the developer or anyone else for this.</li>
+        <li><strong>Finding printers.</strong> While the Labs page is open, the App listens for the announcements Bambu Lab printers send on the local network (UDP ports 2021 and 1990). It only listens and sends nothing. To hear these announcements Android needs the App to hold a &ldquo;Wi-Fi multicast&rdquo; lock, which needs the permission <code>CHANGE_WIFI_MULTICAST_STATE</code>. That permission is not shown as a prompt, and the lock is let go when you leave the page or the App.</li>
+        <li><strong>Connecting.</strong> For a printer you add, the App connects to that printer's own encrypted local connection (port 8883) with the printer's <strong>access code</strong>, which you type in from the printer's screen. It asks once per connection for the printer's status and then reads what the printer reports: its units, the slots in them, and what each slot says about its spool (material, color, the spool's tag, the amount left). It sends nothing else to the printer and changes nothing on it. It connects only while the App is open on your screen, never in the background.</li>
+        <li><strong>The printer's serial number.</strong> If you add a printer by typing its address, the App can read the printer's serial number from the certificate the printer shows at the start of a connection. It doesn't log in for that, and the access code is not sent.</li>
+        <li><strong>The printer's certificate.</strong> The first time the App connects to a printer, it remembers a fingerprint of the printer's security certificate. It then refuses to send the access code to a device at that address that shows another certificate.</li>
+        <li><strong>What the App changes.</strong> Only your own spool list on your phone: the location of a spool the printer shows in a slot, and a spool's remaining weight when the printer reports less. Each such change can be undone.</li>
+        <li><strong>Where it is kept.</strong> Everything listed under &ldquo;Labs printers&rdquo; in &ldquo;What Stays on Your Device&rdquo;. The access codes are in Android's secure storage, and are never written to a backup, a log or the usage counts. Labs data is left out of Android's own device backup.</li>
+        <li><strong>In your backup file.</strong> A full JSON backup (Backup now, the unfiltered JSON export, or automatic backup) includes your Labs printers, so a restore brings them back. It contains each printer's name, address, serial number, switches and certificate fingerprint, its unit links, which spool you said a slot holds, and the changes you undid. It never contains the access codes: you type each one again after a restore. Filtered exports and CSV files leave the printers out.</li>
+    </ul>
+
     <h2>In-App Purchase</h2>
     <p>The App offers an optional one-time &ldquo;Pro&rdquo; upgrade. Billing is handled entirely by Google Play. The App receives a flag from Google Play indicating whether the upgrade has been purchased; it does not see your payment information, billing address, or Google account details. Refer to Google Play's privacy policy for how Google handles billing data.</p>
 
     <h2>Android Backup</h2>
-    <p>If you have Google backup enabled on your device, the App's scan history may be included in your device backup per Android's standard backup mechanism. This is controlled by your device settings, not by the App.</p>
+    <p>If you have Google backup enabled on your device, the App's scan history may be included in your device backup per Android's standard backup mechanism. This is controlled by your device settings, not by the App. The App leaves its Labs printer data, including the access codes, out of this backup.</p>
 
     <h2>Third-Party Services</h2>
     <ul>
@@ -157,7 +174,8 @@
     <ul>
         <li><strong>Delete a single spool:</strong> open the Spools tab, tap a spool to open the detail popup, tap &ldquo;Delete.&rdquo;</li>
         <li><strong>Delete all scan history:</strong> Spools tab &rarr; All &rarr; &ldquo;&#10005; Delete all.&rdquo; This wipes the main history file <em>and</em> the auto-backup file.</li>
-        <li><strong>Delete everything (history, settings, anonymous-usage counters, device key):</strong> uninstall the App in Android Settings &rarr; Apps &rarr; Spool Scanner &rarr; Uninstall. This is the most thorough option &mdash; it removes the App's private data directory and all preferences.</li>
+        <li><strong>Remove a Labs printer:</strong> Settings &rarr; Labs &rarr; the printer's card &rarr; &ldquo;Remove.&rdquo; This also removes its access code and everything saved for it.</li>
+        <li><strong>Delete everything (history, settings, Labs printers and access codes, anonymous-usage counters, device key):</strong> uninstall the App in Android Settings &rarr; Apps &rarr; Spool Scanner &rarr; Uninstall. This is the most thorough option &mdash; it removes the App's private data directory and all preferences.</li>
         <li><strong>Automatic backup file:</strong> if you turned automatic backup on, the file you chose is yours and is not removed when you uninstall the App. Stop automatic backup in Settings and delete the file where you saved it.</li>
         <li><strong>Reset only the anonymous-usage counters</strong> (without uninstalling): Settings &rarr; Anonymous usage &rarr; &ldquo;&#10005; Reset.&rdquo;</li>
     </ul>
@@ -180,6 +198,7 @@
 
     <h2>Changes to This Policy</h2>
     <p>We may update this privacy policy from time to time. Any changes will be reflected in the &ldquo;Last updated&rdquo; date above.</p>
+    <p><strong>November 29, 2026</strong> &mdash; Added &ldquo;Bambu Lab Printers on Your Network (Labs)&rdquo;: the optional Labs function reads your Bambu Lab printers over your local network, listens for their announcements while the Labs page is open, keeps printer details on your phone and access codes in secure storage, and includes printers (never access codes) in full JSON backups. Anonymous usage now also counts how Labs is used, as counts only.</p>
     <p><strong>October 11, 2026</strong> &mdash; Anonymous usage also uploads right after Pro is unlocked, restored or removed (or a payment is pending), and counts Unlock taps and their outcome. The server keeps the App version of a device key's first upload and daily counter totals without device keys. Uploads now also carry counts of the spools on hand per catalog brand and material family, of the multi-material unit types you have set up, and of Creality material codes the App can't identify yet. Corrected the deletion section: server rows are kept until you ask for them to be deleted, and the daily totals can't be taken back out. Corrected what &ldquo;View collected data&rdquo; shows and when &ldquo;Send now&rdquo; works.</p>
     <p><strong>September 25, 2026</strong> &mdash; The App now links to this policy and to &ldquo;Delete my data&rdquo; from Settings &rarr; About. Anonymous usage also uploads once after your first active session, and the server keeps each device key's first-upload date and upload count. NFC section updated for Creality and OpenPrintTag tags (reading) and OpenPrintTag usage updates (writing). Corrected where to find &ldquo;Delete all&rdquo; (the Spools tab, formerly History). Added optional automatic backup to a file you choose, and NFC reading of OpenSpool stickers.</p>
     <p><strong>April 27, 2026</strong> &mdash; Added the &ldquo;Anonymous Usage Data&rdquo; section documenting the opt-out feature-counter upload introduced in app version 1.3 (build 65). Added a &ldquo;Deleting Your Data&rdquo; section with self-service and direct-deletion-request paths. Added a one-time-purchase section. Updated &ldquo;Third-Party Services&rdquo; to list Cloudflare Workers, Google ML Kit, and Google Play Billing.</p>
