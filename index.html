@@ -49,7 +49,7 @@
 </head>
 <body>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: November 29, 2026</p>
+    <p class="updated">Last updated: December 15, 2026</p>
 
     <p class="summary">
         <strong>In short:</strong> Your scan history, notes, prices, and any data tied to physical spools stay on your device. The App also collects anonymous, aggregated usage counters (e.g. how many scans, how often features are used) and uploads them to the developer's server about once a day so the developer can see which features are popular. They include how many spools you have per catalog brand and material family, which multi-material unit types you have set up, and the material codes of Creality spools the App can't identify yet. <strong>No personal information, no individual spools, notes or prices, and no other NFC tag data are ever uploaded.</strong> You can turn the upload off in Settings; local statistics still work for your own &ldquo;Your stats&rdquo; page.
@@ -118,6 +118,9 @@
             <ul>
                 <li>Bambu Lab filament spool RFID tags (encrypted MIFARE Classic format).</li>
                 <li>Creality Hyper-series filament spool RFID tags (MIFARE Classic format).</li>
+                <li>ELEGOO filament spool RFID tags (NTAG213-type chip).</li>
+                <li>Snapmaker U1 filament spool RFID tags (MIFARE Classic format).</li>
+                <li>Anycubic filament spool RFID tags (NTAG213-type chip).</li>
                 <li>Prusa OpenPrintTag spool tags (NFC-V / ISO 15693, or NDEF stickers).</li>
                 <li>OpenSpool stickers (an open NDEF format read by some printers&rsquo; filament readers).</li>
                 <li>NDEF tags (e.g. NTAG213 / NTAG215 / NTAG216) previously written by this App or another compatible tool.</li>
@@ -129,7 +132,7 @@
                 <li>to an OpenPrintTag spool's usage field, when you record usage with tag writing turned on &mdash; only the amount of filament used is updated, nothing else on the tag.</li>
             </ul>
         </li>
-        <li>Bambu Lab and Creality tags are never written to or modified, and OpenSpool stickers are never overwritten.</li>
+        <li>Bambu Lab, Creality, ELEGOO, Snapmaker and Anycubic spool tags are never written to or modified, and OpenSpool stickers are never overwritten.</li>
         <li>Does not transmit NFC tag data, UIDs, or payload contents to any server &mdash; all NFC interaction is purely between your phone and the tag in front of it. The one exception is the material code of a Creality spool the App can't identify yet, counted as described under &ldquo;Anonymous Usage Data&rdquo;.</li>
     </ul>
 
@@ -144,6 +147,7 @@
         <li><strong>What the App changes.</strong> Only your own spool list on your phone: the location of a spool the printer shows in a slot, and a spool's remaining weight when the printer reports less. Each such change can be undone.</li>
         <li><strong>Where it is kept.</strong> Everything listed under &ldquo;Labs printers&rdquo; in &ldquo;What Stays on Your Device&rdquo;. The access codes are in Android's secure storage, and are never written to a backup, a log or the usage counts. Labs data is left out of Android's own device backup.</li>
         <li><strong>In your backup file.</strong> A full JSON backup (Backup now, the unfiltered JSON export, or automatic backup) includes your Labs printers, so a restore brings them back. It contains each printer's name, address, serial number, switches and certificate fingerprint, its unit links, which spool you said a slot holds, and the changes you undid. It never contains the access codes: you type each one again after a restore. Filtered exports and CSV files leave the printers out.</li>
+        <li><strong>Recording what a printer sends (optional).</strong> On a printer&rsquo;s card in Labs you can tap &ldquo;Record what this printer sends&rdquo;, to help the developer support a printer model the App doesn&rsquo;t know yet. For up to five minutes the App keeps what the printer reports, in memory on your phone only; a recording you don&rsquo;t save is gone when you throw it away or close the App. If you save it, the App first takes out the printer&rsquo;s serial number, network addresses, access code, account and job ids, and the names of prints, files, users and networks, and keeps the technical data (slots, filament, versions, error codes). The App never sends the file anywhere: you choose where to save it with Android&rsquo;s save dialog, and it reaches the developer only if you send it yourself, for example by email. Look through the file before you send it. The developer uses a recording only to support that printer model, and deletes it on request.</li>
     </ul>
 
     <h2>In-App Purchase</h2>
@@ -198,6 +202,8 @@
 
     <h2>Changes to This Policy</h2>
     <p>We may update this privacy policy from time to time. Any changes will be reflected in the &ldquo;Last updated&rdquo; date above.</p>
+    <p><strong>December 15, 2026</strong> &mdash; Added ELEGOO, Snapmaker and Anycubic spool tags to the list of tags the App reads. These tags are never written to.</p>
+    <p><strong>December 12, 2026</strong> &mdash; Added &ldquo;Recording what a printer sends&rdquo; to the Labs section: an optional recording you save and send yourself, cleaned of serial numbers, addresses, access codes, ids and names before it is saved.</p>
     <p><strong>November 29, 2026</strong> &mdash; Added &ldquo;Bambu Lab Printers on Your Network (Labs)&rdquo;: the optional Labs function reads your Bambu Lab printers over your local network, listens for their announcements while the Labs page is open, keeps printer details on your phone and access codes in secure storage, and includes printers (never access codes) in full JSON backups. Anonymous usage now also counts how Labs is used, as counts only.</p>
     <p><strong>October 11, 2026</strong> &mdash; Anonymous usage also uploads right after Pro is unlocked, restored or removed (or a payment is pending), and counts Unlock taps and their outcome. The server keeps the App version of a device key's first upload and daily counter totals without device keys. Uploads now also carry counts of the spools on hand per catalog brand and material family, of the multi-material unit types you have set up, and of Creality material codes the App can't identify yet. Corrected the deletion section: server rows are kept until you ask for them to be deleted, and the daily totals can't be taken back out. Corrected what &ldquo;View collected data&rdquo; shows and when &ldquo;Send now&rdquo; works.</p>
     <p><strong>September 25, 2026</strong> &mdash; The App now links to this policy and to &ldquo;Delete my data&rdquo; from Settings &rarr; About. Anonymous usage also uploads once after your first active session, and the server keeps each device key's first-upload date and upload count. NFC section updated for Creality and OpenPrintTag tags (reading) and OpenPrintTag usage updates (writing). Corrected where to find &ldquo;Delete all&rdquo; (the Spools tab, formerly History). Added optional automatic backup to a file you choose, and NFC reading of OpenSpool stickers.</p>
